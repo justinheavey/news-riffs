@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earth vs. Moon · News Riffs</title>
+<style>
+  * {box-sizing:border-box}
+  body {margin:0; background:#c6dbfa; color:#142445; font:16px Arial,sans-serif}
+  main {max-width:740px; margin:auto}
+  .sky {display:flex; background:#d8e7ff radial-gradient(#154a8c35 1px, transparent 1px); background-size:16px 16px}
+  .lane {width:50%; padding:24px 0 18px; text-align:center; border-bottom:2px solid}
+  .lane + .lane {border-left:1px dashed #7186af}
+  .time {font: bold clamp(23px,6vw,34px) monospace; margin-top:6px}
+  .well {height:148px; position:relative; margin-top:15px}
+  .ball {position:absolute; top:0; left:50%; width:36px; height:36px; margin-left:-18px; border:2px solid;
+         border-radius:50%; background:radial-gradient(circle at 30% 25%,#ffae72,#fc5323 51%,#bd3104 90%)}
+  .deck {display:flex; align-items:center; gap:6%; padding:18px 5%; background:#c6dbfa}
+  label {flex:1; font-weight:600}
+  input {display:block; width:100%; margin:10px 0 0; accent-color:#142445; cursor:pointer}
+  output {float:right; font: bold 15px monospace}
+  button {border:0; background:#142445; color:white; border-radius:8px; padding:15px 19px;
+          font: bold 16px Arial,sans-serif; cursor:pointer}
+  button:hover {background:#214581}
+  #result {padding:4px 12px 18px; text-align:center; background:#c6dbfa; font-size:14px; line-height:1.4}
+  @media (max-width:360px) {button {padding:15px 10px} .deck {gap:4%}}
+</style>
+</head>
+<body>
+<main>
+  <div class="sky">
+    <div class="lane"><b>Earth</b><div class="time">0.00 s</div><div class="well"><div class="ball"></div></div></div>
+    <div class="lane"><b>Moon</b><div class="time">0.00 s</div><div class="well"><div class="ball"></div></div></div>
+  </div>
+  <div class="deck">
+    <label>Height <output for="height">10 m</output><input type="range" id="height" min="1" max="20" value="10"></label>
+    <button type="button">Drop both ↓</button>
+  </div>
+  <div id="result" role="status">Which ball lands first? No air resistance.</div>
+</main>
+<script>
+  // Change the second number to 3.71 to try Mars. Update the label above too.
+  const gravity = [9.81, 1.62];  // metres per second squared
+  const distance = (g, t) => 0.5 * g * t * t;
+  const timeToLand = (g, height) => Math.sqrt(2 * height / g);
+
+  const slider = document.querySelector("input");
+  const button = document.querySelector("button");
+  const result = document.querySelector("#result");
+  const balls = document.querySelectorAll(".ball");
+  const clocks = document.querySelectorAll(".time");
+  let frame;
+
+  function draw(elapsed) {
+    const height = Number(slider.value);
+    const times = gravity.map(g => timeToLand(g, height));
+    gravity.forEach((g, i) => {
+      const seconds = Math.min(elapsed, times[i]);
+      // The bottom of the well is always ground level. 20 m fills the track.
+      const remaining = Math.max(0, height - distance(g, seconds));
+      balls[i].style.top = (148 - 36) * (1 - remaining / 20) + "px";
+      clocks[i].textContent = seconds.toFixed(2) + " s";
+    });
+    return times;
+  }
+
+  function reset() {
+    cancelAnimationFrame(frame);
+    document.querySelector("output").textContent = slider.value + " m";
+    button.textContent = "Drop both ↓";
+    result.textContent = "Which ball lands first? No air resistance.";
+    draw(0);
+  }
+  slider.oninput = reset;
+  button.onclick = () => {
+    reset();
+    const start = performance.now();
+    const instant = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    result.textContent = "Falling…";
+    button.textContent = "Restart ↻";
+    function step(now) {
+      const elapsed = instant ? Infinity : Math.max(0, (now - start) / 1000);
+      const [left, right] = draw(elapsed);
+      if (elapsed < Math.max(left, right)) {
+        frame = requestAnimationFrame(step);
+      } else {
+        button.textContent = "Drop again ↻";
+        result.textContent = "Landing times · " + left.toFixed(2) + " s and " + right.toFixed(2) + " s";
+      }
+    }
+    frame = requestAnimationFrame(step);
+  };
+  reset();
+</script>
+</body>
+</html>
+<!--
+MIT License
+
+Copyright (c) 2026 Justin Heavey
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->

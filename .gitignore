@@ -1,0 +1,10 @@
+*.blend*
+/lunar-*/
+__pycache__/
+.DS_Store
+Thumbs.db
+.env*
+node_modules/
+NEWS-LOG.md
+START-HERE.md
+RECONCILIATION-*.md

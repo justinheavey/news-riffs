@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A story sparks a question. We build something small to answer it. Try the experiments, change the code and make your own.">
+  <meta name="theme-color" content="#f7f5ee">
+  <meta property="og:image" content="https://justinheavey.github.io/news-riffs/apollo/a.jpg">
+  <title>News Riffs · Open-source experiments</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="green/green.js"></script>
+  <script defer src="one-line/check.js"></script>
+  <script defer src="showcase.js"></script>
+</head>
+<body>
+<header id="top">
+  <div class="mast">
+    <div class="stamp"><img src="mark.svg" alt="" width="29" height="29"> Open experiments</div>
+    <a class="repo" href="https://github.com/justinheavey/news-riffs"><span aria-hidden="true">&lt;/&gt;</span> All code on GitHub ↗</a>
+  </div>
+  <div class="intro">
+    <h1>News <em>Riffs</em><span>.</span></h1>
+    <p>We read a story and ask, <strong>“Could we build that?”</strong> Here’s what happened. Try it, break it, take the code.</p>
+  </div>
+  <nav aria-label="Experiments">
+    <a href="#apollo"><span>01</span> Moon landing</a>
+    <a href="#gravity"><span>02</span> Gravity race</a>
+    <a href="#green"><span>03</span> Color trap</a>
+    <a href="#one-line"><span>04</span> One line</a>
+  </nav>
+</header>
+<noscript>Enable JavaScript to run the interactive comparisons. Each experiment also includes a link to its code.</noscript>
+<main>
+  <article id="apollo">
+    <div class="story">
+      <div class="kicker">01 &nbsp; / &nbsp; Film</div>
+      <h2>One Moon, <br>two takes.</h2>
+      <p>NVIDIA’s Apollo 11 film got us wondering how far we could stretch a single Blender set. We kept all 65 meshes and the landing motion. We moved the camera and changed the light.</p>
+      <p class="try">Switch shots. Watch the shadow under the lander.</p>
+      <div class="links">
+        <a class="code" href="https://github.com/justinheavey/news-riffs/tree/main/apollo">Get the set code ↗</a>
+        <a href="https://github.com/NVlabs/nanolize">NVIDIA’s project ↗</a>
+      </div>
+    </div>
+    <div class="demo cinema">
+      <video id="landing" controls muted playsinline preload="none" poster="apollo/a.jpg" src="apollo/a.mp4" aria-label="Silent lunar landing, warm approach">
+        <a href="apollo/a.mp4">Watch the landing</a>
+      </video>
+      <div class="shots" role="group" aria-label="Camera and light">
+        <button type="button" aria-pressed="true" data-shot="a"><img src="apollo/a.jpg" alt=""> A · Warm approach</button>
+        <button type="button" aria-pressed="false" data-shot="b"><img src="apollo/b.jpg" alt=""> B · Cool side view</button>
+      </div>
+    </div>
+  </article>
+  <article id="gravity">
+    <div class="story">
+      <div class="kicker">02 &nbsp; / &nbsp; Physics</div>
+      <h2>Race the Moon.</h2>
+      <p>PixelWorld explores how code can make a scene move. Our version fits in one HTML file. Two balls start at the same height. Only gravity changes.</p>
+      <p class="try">Double the height. Does the fall take twice as long?</p>
+      <div class="links">
+        <a class="code" href="gravity/index.html" download="gravity.html">Save the demo ↓</a>
+        <a href="https://github.com/justinheavey/news-riffs/tree/main/gravity">Code ↗</a>
+        <a href="https://arxiv.org/abs/2612.47147">PixelWorld paper ↗</a>
+      </div>
+    </div>
+    <iframe class="demo" title="Drop a ball on Earth and the Moon" src="gravity/index.html" height="410"></iframe>
+  </article>
+  <article id="green">
+    <div class="story">
+      <div class="kicker">03 &nbsp; / &nbsp; Computer vision</div>
+      <h2>Green is tricky.</h2>
+      <p>A paper on picking out crops in drone images sparked a simpler challenge. Can a rule that only sees color pick out a green diamond? We drew two shapes to find out.</p>
+      <p class="try">Try the darker decoy. Move the slider until the rectangle disappears.</p>
+      <div class="links">
+        <a class="code" href="https://github.com/justinheavey/news-riffs/tree/main/green">Get the code ↗</a>
+        <a href="https://doi.org/10.1186/s13007-025-01376-7">MAUI paper ↗</a>
+      </div>
+    </div>
+    <div class="demo" id="pixels"></div>
+  </article>
+  <article id="one-line">
+    <div class="story">
+      <div class="kicker">04 &nbsp; / &nbsp; JavaScript</div>
+      <h2>One cut too far.</h2>
+      <p>NVIDIA’s Nanolize prompted a tiny test. How short can a check for finite numbers get before the answer changes? Compare two edits against the original on 12 inputs.</p>
+      <p class="try">Try the shortest version. Keep an eye on <code>null</code>.</p>
+      <div class="links">
+        <a class="code" href="https://github.com/justinheavey/news-riffs/tree/main/one-line">Get the code ↗</a>
+        <a href="https://github.com/NVlabs/nanolize">Nanolize ↗</a>
+      </div>
+    </div>
+    <div class="demo test">
+      <div class="stamp">Original check</div>
+      <code>typeof v === "number" &amp;&amp; Number.isFinite(v)</code>
+      <div class="edits" role="group" aria-label="Pick a replacement">
+        <button type="button" aria-pressed="true">Number.isFinite(v)</button>
+        <button type="button" aria-pressed="false">isFinite(v)</button>
+      </div>
+      <div id="cases"></div>
+      <div id="matches" role="status"></div>
+    </div>
+  </article>
+</main>
+<footer><a href="#top">↑ Back to the top</a><a href="https://github.com/justinheavey/news-riffs/blob/main/LICENSE">Open source · MIT ↗</a></footer>
+</body>
+</html>
